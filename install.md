@@ -168,3 +168,49 @@ bash
 python --version
 which python
 Isso confirma qual versão está ativa e se o ambiente virtual está funcionando.
+
+
+## correçao para mac i386
+Caminho A (recomendado se você estiver em Mac Intel): pin de numba/llvmlite compatíveis
+
+Você não instalou numba diretamente, mas o librosa puxa. Então você precisa fixar as versões para evitar llvmlite 0.46.x.
+
+Apague e recrie o venv (para não ficar lixo de tentativas anteriores):
+
+deactivate 2>/dev/null
+rm -rf .venv
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -U pip setuptools wheel
+
+
+No seu requirements.txt, adicione estas duas linhas (coloque perto do topo, antes do librosa):
+
+numba==0.62.1
+llvmlite==0.45.1
+
+
+Instale de novo:
+
+pip install -r requirements.txt
+
+
+✅ Isso força o pip a usar versões que ainda oferecem wheel para macOS Intel e evita a compilação do llvmlite.
+
+Observação: no seu print aparece numba 0.63.1 sendo instalado e o wheel dele é macosx_15_0_x86_64, mas o llvmlite está vindo como tar.gz (compilação). Esse combo é a raiz do problema.
+
+
+
+## Execucao do pipeline de otimizacao do valor de q
+
+# 1) criar manifest
+python -m src.pipeline.build_manifest
+
+# 2) cache de p_amp e p_f0
+python -m src.pipeline.compute_p_cache
+
+# 3) nested CV para estimar q global supervisionado
+python -m src.pipeline.nested_cv_q_global
+
+# 4) extrair features finais com q_global_final
+python -m src.pipeline.extract_features_with_q

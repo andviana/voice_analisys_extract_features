@@ -1,22 +1,22 @@
-        """
-        Tsallis q grid search (maximize DP vs HC separation via t-stat)
+"""
+    Tsallis q grid search (maximize DP vs HC separation via t-stat)
 
-        Research project context
-        ------------------------
-        Parkinson’s disease (PD) voice analysis feature extraction as described in the DP research plan.
+    Research project context
+    ------------------------
+    Parkinson’s disease (PD) voice analysis feature extraction as described in the DP research plan.
 
-        Design goals
-        ------------
-        - Deterministic, reproducible feature extraction for ML / Deep Learning pipelines.
-        - Stable feature names (dict outputs) to support dataset building and model comparisons.
-        - Explicit edge-case behavior (empty signals, constant signals, unvoiced frames).
+    Design goals
+    ------------
+    - Deterministic, reproducible feature extraction for ML / Deep Learning pipelines.
+    - Stable feature names (dict outputs) to support dataset building and model comparisons.
+    - Explicit edge-case behavior (empty signals, constant signals, unvoiced frames).
 
-        Dependencies
-        ------------
-        - numpy
-- scipy
+    Dependencies
+    ------------
+    - numpy
+    - scipy
 
-        """
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass

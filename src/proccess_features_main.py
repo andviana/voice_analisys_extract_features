@@ -12,11 +12,15 @@ import librosa
 import pandas as pd
 from tqdm import tqdm
 
-from dp_voice_features_3p5.f0_features import extract_f0_features
-from dp_voice_features_3p5.formants_lpc import extract_formant_features
-from dp_voice_features_3p5.hnr_features import extract_hnr_features
-from dp_voice_features_3p5.jitter_features import extract_jitter_features
-
+from modules.extract_features.f0_features import extract_f0_features
+from modules.extract_features.formants_lpc import extract_formant_features
+from modules.extract_features.hnr_features import extract_hnr_features
+from modules.extract_features.jitter_features import extract_jitter_features
+from modules.extract_features.shimmer_features import extract_shimmer_features
+from modules.extract_features.mfcc_features import extract_mfcc_features
+from modules.extract_features.spectral_features import extract_spectral_features
+from modules.extract_features.tsallis_amplitude_hist import extract_tsallis_amplitude_features
+from modules.extract_features.tsallis_f0_hist import extract_tsallis_f0_features
 
 def processar_pasta_audios(caminho_pasta: str, arquivo_saida: str):
     """
@@ -49,7 +53,13 @@ def processar_pasta_audios(caminho_pasta: str, arquivo_saida: str):
         "Formantes": extract_formant_features,
         "HNR": extract_hnr_features,
         "Jitter": extract_jitter_features,
-        # "Jitter": extract_jitter_features, <-- Exemplo de como você adicionará os próximos 10
+        "Shimmer": extract_shimmer_features,
+        "MFCC": extract_mfcc_features,
+        "Spectral": extract_spectral_features,
+        # Usamos lambda para que o loop possa passar (y, sr) sem erro
+        "Tsallis_Amp": lambda y, sr: extract_tsallis_amplitude_features(y),
+        "Tsallis_F0": extract_tsallis_f0_features,
+        
     }
 
     resultados = []
@@ -109,8 +119,12 @@ def processar_pasta_audios(caminho_pasta: str, arquivo_saida: str):
 if __name__ == "__main__":
     BASE_DIR = Path(__file__).resolve().parent.parent
 
-    # Exemplo para a pasta PD_AH
-    PASTA_AUDIOS = BASE_DIR / "data" / "raw_audios" / "PD_AH"
-    ARQUIVO_CSV = BASE_DIR / "data" / "features" / "PD_AH" / "dataset_voz_completo.csv"
+    # # Exemplo para a pasta PD_AH
+    # PASTA_AUDIOS = BASE_DIR / "data" / "raw_audios" / "PD_AH"
+    # ARQUIVO_CSV = BASE_DIR / "data" / "features" / "PD_AH" / "dataset_voz_completo.csv"
+
+    # Exemplo para a pasta HC_AH
+    PASTA_AUDIOS = BASE_DIR / "data" / "raw_audios" / "HC_AH"
+    ARQUIVO_CSV = BASE_DIR / "data" / "features" / "HC_AH" / "dataset_voz_completo.csv"
 
     processar_pasta_audios(str(PASTA_AUDIOS), str(ARQUIVO_CSV))

@@ -93,7 +93,7 @@ def extract_jitter_features(
         # Standard Praat control parameters used widely in literature:
         max_period_factor = 1.3
         max_amplitude_factor = 1.6
-        shortest_period = 0.0001
+        # shortest_period = 0.0001
         # Filtro de Ruído: Ele define o tempo mínimo (em segundos) que um 
         # ciclo de vibração das pregas vocais deve ter para ser considerado válido. 
         # O valor 0.0001 equivale a 0,1 milissegundos.
@@ -109,16 +109,20 @@ def extract_jitter_features(
         #     pp, "Get jitter (ppq5)", 0, 0, fmin_hz, fmax_hz, max_period_factor, max_amplitude_factor
         # ))
 
+        # alterado hotfix - inicio
+        period_floor = 1.0 / float(fmax_hz)     # menor período (pitch mais alto)
+        period_ceiling = 1.0 / float(fmin_hz)   # maior período (pitch mais baixo)
 
         local = float(parselmouth.praat.call(
-            pp, "Get jitter (local)", 0, 0, max_period_factor, max_amplitude_factor, shortest_period
+            pp, "Get jitter (local)", 0, 0, period_floor, period_ceiling, max_period_factor
         ))
         rap = float(parselmouth.praat.call(
-            pp, "Get jitter (rap)", 0, 0, max_period_factor, max_amplitude_factor, shortest_period
+            pp, "Get jitter (rap)", 0, 0, period_floor, period_ceiling, max_period_factor
         ))
         ppq5 = float(parselmouth.praat.call(
-            pp, "Get jitter (ppq5)", 0, 0, max_period_factor, max_amplitude_factor, shortest_period
+            pp, "Get jitter (ppq5)", 0, 0, period_floor, period_ceiling, max_period_factor
         ))
+        # alteraddo hotfix - final        
 
         stats = JitterStats(local=local, rap=rap, ppq5=ppq5)
         features = {
@@ -142,6 +146,10 @@ def _sanity_test() -> None:
         stats, d = extract_jitter_features(y, sr)
         assert set(d.keys()) == {"jitter_local", "jitter_rap", "jitter_ppq5"}
         assert np.isfinite(stats.local)
+
+    except (ModuleNotFoundError, ImportError):
+        pass
+
     except RuntimeError:
         # Expected if Parselmouth not installed in the environment.
         pass

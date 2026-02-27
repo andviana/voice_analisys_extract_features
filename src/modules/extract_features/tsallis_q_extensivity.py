@@ -1,19 +1,19 @@
 """
-Tsallis q via extensivity (scaling linearity)
+    Tsallis q via extensivity (scaling linearity)
 
-Research project context
-------------------------
-Parkinson’s disease (PD) voice analysis feature extraction as described in the DP research plan.
+    Research project context
+    ------------------------
+    Parkinson’s disease (PD) voice analysis feature extraction as described in the DP research plan.
 
-Design goals
-------------
-- Deterministic, reproducible feature extraction for ML / Deep Learning pipelines.
-- Stable feature names (dict outputs) to support dataset building and model comparisons.
-- Explicit edge-case behavior (empty signals, constant signals, unvoiced frames).
+    Design goals
+    ------------
+    - Deterministic, reproducible feature extraction for ML / Deep Learning pipelines.
+    - Stable feature names (dict outputs) to support dataset building and model comparisons.
+    - Explicit edge-case behavior (empty signals, constant signals, unvoiced frames).
 
-Dependencies
-------------
-- numpy
+    Dependencies
+    ------------
+    - numpy
 
 """
 from __future__ import annotations
@@ -61,6 +61,7 @@ def estimate_q_extensivity(
     q_max: float = 3.0,
     q_step: float = 0.05,
     n_bins: int = 100,
+
     clip_sigma: float = 5.0,
     segment_fracs: Tuple[float, ...] = (1.0, 0.5, 0.25),
 ) -> Tuple[ExtensivityResult, Dict[str, float]]:

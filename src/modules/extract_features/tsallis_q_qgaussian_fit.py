@@ -1,22 +1,22 @@
-        """
-        Tsallis q via q-Gaussian fit (histogram density)
+"""
+    Tsallis q via q-Gaussian fit (histogram density)
 
-        Research project context
-        ------------------------
-        Parkinson’s disease (PD) voice analysis feature extraction as described in the DP research plan.
+    Research project context
+    ------------------------
+    Parkinson’s disease (PD) voice analysis feature extraction as described in the DP research plan.
 
-        Design goals
-        ------------
-        - Deterministic, reproducible feature extraction for ML / Deep Learning pipelines.
-        - Stable feature names (dict outputs) to support dataset building and model comparisons.
-        - Explicit edge-case behavior (empty signals, constant signals, unvoiced frames).
+    Design goals
+    ------------
+    - Deterministic, reproducible feature extraction for ML / Deep Learning pipelines.
+    - Stable feature names (dict outputs) to support dataset building and model comparisons.
+    - Explicit edge-case behavior (empty signals, constant signals, unvoiced frames).
 
-        Dependencies
-        ------------
-        - numpy
-- scipy
+    Dependencies
+    ------------
+    - numpy
+    - scipy
 
-        """
+"""
 from __future__ import annotations
 
 from dataclasses import dataclass
